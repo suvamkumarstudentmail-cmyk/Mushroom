@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>mushroom — the finest mushrooms, worldwide</title>
+  <meta name="theme-color" content="#FEFDFB">
+  <title>mushroom — the world's rarest mushrooms</title>
   <meta name="description" content="The world's finest mushrooms. Sourced from trusted farms, delivered to your door.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -60,15 +62,17 @@
           </svg>
         </div>
         <h1 class="hero-title">mushroom</h1>
-        <p class="hero-tagline">want to buy mushrooms?</p>
+        <p class="hero-tagline">sourced from the world's finest farms</p>
         <button class="hero-cta" onclick="switchTab('shop')">
-          explore
+          discover
           <svg viewBox="0 0 24 24">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
         </button>
       </section>
+
+      <div class="hero-separator"></div>
 
       <div class="benefits">
         <div class="benefit-item">
@@ -105,7 +109,7 @@
 
       <section class="section-featured">
         <div class="section-header">
-          <h2 class="section-title">curated</h2>
+          <h2 class="section-title">curated selection</h2>
           <a class="section-link" onclick="switchTab('shop')">view all</a>
         </div>
         <div class="featured-scroll" id="featured-scroll"></div>
@@ -115,14 +119,32 @@
     <!-- SHOP -->
     <div id="screen-shop" class="screen screen-shop">
       <div class="shop-header">
-        <h1 class="shop-large-title">shop</h1>
+        <div class="shop-controls">
+          <h1 class="shop-large-title">shop</h1>
+          <div class="sort-wrapper">
+            <button class="sort-btn" id="sort-btn" aria-label="Sort products">
+              <svg viewBox="0 0 24 24">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="6" y1="12" x2="18" y2="12" />
+                <line x1="9" y1="18" x2="15" y2="18" />
+              </svg>
+              <span id="sort-label">Sort</span>
+            </button>
+            <div class="sort-dropdown" id="sort-dropdown">
+              <button class="sort-option active" data-sort="default" onclick="setSort('default','Sort')">Default</button>
+              <button class="sort-option" data-sort="price-asc" onclick="setSort('price-asc','Price ↑')">Price: Low to High</button>
+              <button class="sort-option" data-sort="price-desc" onclick="setSort('price-desc','Price ↓')">Price: High to Low</button>
+              <button class="sort-option" data-sort="name-az" onclick="setSort('name-az','A – Z')">Name: A – Z</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="search-bar">
         <svg viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <input type="text" id="search-input" placeholder="Search" oninput="filterProducts()">
+        <input type="text" id="search-input" placeholder="Search by name or origin" oninput="filterProductsDebounced()">
       </div>
       <div class="filter-pills" id="filter-pills">
         <button class="filter-pill active" data-filter="all">All</button>
@@ -152,8 +174,9 @@
             <circle cx="12" cy="7" r="4" />
           </svg>
         </div>
-        <h2 class="profile-name">Guest</h2>
-        <p class="profile-email">Sign in to continue</p>
+        <h2 class="profile-name">Welcome</h2>
+        <p class="profile-email">Create your profile to begin</p>
+        <span class="profile-tier">✦ Connoisseur</span>
       </div>
 
       <div class="profile-section">
@@ -174,7 +197,7 @@
                 <circle cx="12" cy="10" r="3" />
                 <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
               </svg></div>
-            <span class="profile-item-text">Addresses</span>
+            <span class="profile-item-text">Delivery Addresses</span>
             <svg class="profile-item-chevron" viewBox="0 0 24 24">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -184,7 +207,7 @@
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                 <line x1="1" y1="10" x2="23" y2="10" />
               </svg></div>
-            <span class="profile-item-text">Payment</span>
+            <span class="profile-item-text">Payment Methods</span>
             <svg class="profile-item-chevron" viewBox="0 0 24 24">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -202,7 +225,7 @@
                 <circle cx="5.5" cy="18.5" r="2.5" />
                 <circle cx="18.5" cy="18.5" r="2.5" />
               </svg></div>
-            <span class="profile-item-text">Orders</span>
+            <span class="profile-item-text">Order History</span>
             <svg class="profile-item-chevron" viewBox="0 0 24 24">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -212,7 +235,7 @@
                 <path
                   d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg></div>
-            <span class="profile-item-text">Saved</span>
+            <span class="profile-item-text">Saved Items</span>
             <svg class="profile-item-chevron" viewBox="0 0 24 24">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -220,8 +243,14 @@
         </div>
       </div>
 
+      <!-- Saved / Wishlist Section -->
       <div class="profile-section">
-        <p class="profile-section-title">Help</p>
+        <p class="profile-section-title">Saved</p>
+        <div id="wishlist-content"></div>
+      </div>
+
+      <div class="profile-section">
+        <p class="profile-section-title">Support</p>
         <div class="profile-list">
           <div class="profile-item">
             <div class="profile-item-icon"><svg viewBox="0 0 24 24">
@@ -229,7 +258,7 @@
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
                 <line x1="12" y1="17" x2="12.01" y2="17" />
               </svg></div>
-            <span class="profile-item-text">Support</span>
+            <span class="profile-item-text">Help & Support</span>
             <svg class="profile-item-chevron" viewBox="0 0 24 24">
               <polyline points="9 18 15 12 9 6" />
             </svg>
@@ -242,7 +271,7 @@
     <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
     <div class="product-modal" id="product-modal">
       <div class="modal-handle"></div>
-      <button class="modal-close" onclick="closeModal()">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">
         <svg viewBox="0 0 24 24">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -265,9 +294,9 @@
         <div class="quantity-row">
           <p class="quantity-label">Quantity</p>
           <div class="quantity-controls">
-            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <button class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease">−</button>
             <span class="qty-value" id="qty-value">1</span>
-            <button class="qty-btn" onclick="changeQty(1)">+</button>
+            <button class="qty-btn" onclick="changeQty(1)" aria-label="Increase">+</button>
           </div>
         </div>
         <button class="add-to-cart-btn" id="add-to-cart-btn" onclick="addToCart()">
@@ -290,7 +319,7 @@
           </svg>
         </div>
         <h3>Order Confirmed</h3>
-        <p>Your selection is being prepared with care. Expect delivery within 24–48 hours.</p>
+        <p>Your selection is being prepared with the utmost care. Expect delivery within 24–48 hours.</p>
         <button class="checkout-done-btn" onclick="closeCheckout()">Continue</button>
       </div>
     </div>
@@ -300,12 +329,12 @@
       <div class="dm-confirm-dialog" onclick="event.stopPropagation()">
         <div class="dm-confirm-icon">
           <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="20" r="6" fill="#AEAEB2" />
-            <path d="M12 42 C12 34 17 30 24 30 C31 30 36 34 36 42" fill="#AEAEB2" />
-            <circle cx="24" cy="5" r="3" stroke="#AEAEB2" stroke-width="1.2" fill="none" />
+            <circle cx="24" cy="20" r="6" fill="#B5AFA6" />
+            <path d="M12 42 C12 34 17 30 24 30 C31 30 36 34 36 42" fill="#B5AFA6" />
+            <circle cx="24" cy="5" r="3" stroke="#B5AFA6" stroke-width="1.2" fill="none" />
           </svg>
         </div>
-        <h3 class="dm-confirm-title">want to switch to dark mode?</h3>
+        <h3 class="dm-confirm-title">Switch to dark mode?</h3>
         <p class="dm-confirm-text">The night awaits</p>
         <div class="dm-confirm-actions">
           <button class="dm-confirm-btn dm-confirm-cancel" onclick="closeDmConfirm()">Not now</button>
@@ -316,54 +345,36 @@
 
     <!-- BATMAN TRANSITION ANIMATION OVERLAY -->
     <div class="bat-transition" id="bat-transition">
-      <!-- Backdrop that goes dark -->
       <div class="bat-backdrop" id="bat-backdrop"></div>
-      <!-- The scene -->
       <div class="bat-scene">
-        <!-- Mushroom character (center) -->
         <div class="bat-mushroom" id="bat-mushroom">
           <svg viewBox="0 0 120 120" fill="none">
-            <!-- Bat cowl (hidden, slides down) -->
             <g class="bat-cowl-anim" id="bat-cowl-anim">
-              <!-- Cowl ears -->
               <polygon points="38,52 44,52 35,28" fill="currentColor" />
               <polygon points="76,52 82,52 85,28" fill="currentColor" />
-              <!-- Cowl mask -->
               <path d="M40 58 C40 42 50 38 60 38 C70 38 80 42 80 58" fill="currentColor" />
-              <!-- Eye holes -->
-              <ellipse cx="50" cy="50" rx="5" ry="3" fill="#0D0D0F" />
-              <ellipse cx="70" cy="50" rx="5" ry="3" fill="#0D0D0F" />
+              <ellipse cx="50" cy="50" rx="5" ry="3" fill="#0F0E0C" />
+              <ellipse cx="70" cy="50" rx="5" ry="3" fill="#0F0E0C" />
             </g>
-            <!-- Mushroom cap -->
             <path d="M60 30c-28 0-38 16-38 28 0 10 6 14 12 16h52c6-2 12-6 12-16 0-12-10-28-38-28z" fill="currentColor"
               class="bat-mush-cap" />
-            <!-- Mushroom stem -->
             <rect x="52" y="74" width="16" height="20" rx="4" fill="currentColor" class="bat-mush-stem" opacity="0.7" />
-            <!-- Mushroom base -->
             <ellipse cx="60" cy="96" rx="14" ry="4" fill="currentColor" opacity="0.5" />
           </svg>
         </div>
-        <!-- Batplane -->
         <div class="bat-plane" id="bat-plane">
           <svg viewBox="0 0 280 80" fill="none">
-            <!-- Plane body -->
             <path d="M40 45 L100 30 L240 28 L270 35 L260 45 L240 42 L100 44 Z" fill="currentColor" opacity="0.9" />
-            <!-- Wings -->
             <path d="M120 30 L80 8 L150 25 Z" fill="currentColor" opacity="0.7" />
             <path d="M120 44 L80 65 L150 42 Z" fill="currentColor" opacity="0.7" />
-            <!-- Tail fins -->
             <path d="M40 45 L15 25 L60 38 Z" fill="currentColor" opacity="0.8" />
             <path d="M40 45 L15 60 L60 45 Z" fill="currentColor" opacity="0.8" />
-            <!-- Cockpit -->
             <ellipse cx="210" cy="36" rx="18" ry="8" fill="currentColor" opacity="0.5" />
-            <!-- Engine glow -->
-            <circle cx="270" cy="36" r="4" fill="#6BC4A6" opacity="0.8" class="engine-glow" />
-            <!-- Exhaust trail -->
-            <line x1="275" y1="36" x2="320" y2="36" stroke="#6BC4A6" stroke-width="2" opacity="0.4"
+            <circle cx="270" cy="36" r="4" fill="#C8A97A" opacity="0.8" class="engine-glow" />
+            <line x1="275" y1="36" x2="320" y2="36" stroke="#C8A97A" stroke-width="2" opacity="0.4"
               stroke-dasharray="4 3" class="exhaust" />
           </svg>
         </div>
-        <!-- Speed lines -->
         <div class="speed-lines" id="speed-lines">
           <div class="speed-line" style="top: 20%; animation-delay: 0s;"></div>
           <div class="speed-line" style="top: 35%; animation-delay: 0.05s;"></div>
